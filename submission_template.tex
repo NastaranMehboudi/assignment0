@@ -1,0 +1,199 @@
+\documentclass[10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{csquotes}
+\usepackage[euler]{textgreek}
+\usepackage{verbatim}
+\usepackage[top=80pt,bottom=80pt,left=100pt,right=100pt]{geometry}
+\usepackage{lscape}
+\usepackage{pdflscape}
+\usepackage{eqparbox}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.75em}
+\usepackage{titlesec}
+\titlespacing{\section}{0pt}{\parskip}{0.25em}
+\usepackage{setspace}
+\setstretch{1.2}
+\usepackage[usenames, 
+			dvipsnames,
+			table]{xcolor}
+\definecolor{customGrey}{RGB}{170, 170, 170}
+\definecolor{Brown}{RGB}{128, 0, 0}
+\definecolor{Black}{RGB}{0, 0, 0}
+\definecolor{customGreen}{RGB}{139, 161, 53}
+\definecolor{commentGreen}{HTML}{629755}
+\definecolor{keywordOrange}{HTML}{CC7832}
+\definecolor{customPink}{HTML}{942D45}
+\definecolor{mydarkblue}{HTML}{3D6197}
+\definecolor{mylightblue}{HTML}{72bcd4}
+\color{Black}
+\usepackage{graphicx}
+
+\usepackage[defaultfam,tabular,lining]{montserrat}
+
+\usepackage[T1]{fontenc}
+\renewcommand*\oldstylenums[1]{{\fontfamily{Montserrat-TOsF}\selectfont #1}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\usepackage{enumitem}
+\renewcommand{\labelenumi}{\color{Brown}\textbf{(\alph{enumi})}}
+\renewcommand{\labelenumii}{\color{Brown}\textbf{(\arabic{enumii})}}
+\renewcommand{\labelenumiii}{\color{Brown}\textbf{(\roman{enumiii})}}
+\renewcommand{\labelitemi}{\color{Brown}$\bullet$}
+\renewcommand{\labelitemii}{\color{Brown}\textbf{--}}
+\renewcommand{\labelitemiii}{\color{Brown}$\bullet$}
+\renewcommand{\labelitemiv}{\color{Brown}\textbf{--}}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=cyan,
+    filecolor=cyan,      
+    urlcolor=cyan
+    }
+\urlstyle{same}
+\usepackage{nameref}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{rotating}
+\usepackage{subfig}
+\usepackage{flafter}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{makecell}
+\newcolumntype{L}{>{\raggedright\let\newline\\\arraybackslash}X}
+\newcolumntype{C}{>{\centering\let\newline\\\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\let\newline\\\arraybackslash}X}
+\renewcommand{\arraystretch}{1.5}
+\renewcommand{\tabcolsep}{0.5em}
+\setlength\heavyrulewidth{0.175em}
+\arrayrulecolor{customGreen}
+
+\usepackage[labelfont=bf]{caption}
+
+\renewcommand{\captionfont}{\slshape}
+
+\usepackage{etoolbox}
+\AtBeginEnvironment{quote}{\par\singlespacing}
+
+\usepackage{amsmath} 
+\usepackage{amssymb}
+\usepackage{amsthm}
+
+%%% CODE
+% code listings
+\usepackage{listings}
+% set up listings
+\lstset{basicstyle=\footnotesize,
+        language=Python,
+        numbers=left, 
+        numberstyle=\tiny\color{customGrey}, 
+        stepnumber=1,
+        firstnumber=1, 
+        numbersep=5pt,
+        breaklines=true,
+        postbreak=\mbox{\textcolor{Brown}{$\hookrightarrow$}\space},
+        linewidth=\textwidth,
+        commentstyle=\color{commentGreen},
+        stringstyle=\color{cyan},
+        emph={self,int,double,float,bool,str,NotImplementedError,__str__,__init__,__eq__,__hash__},
+        emphstyle={\color{Brown}},
+        otherkeywords={>,<,.,;,-,!,=,~},
+        morekeywords={>,<,.,;,-,!,=,~},
+        keywordstyle=\color{keywordOrange},
+        identifierstyle=\color{Black},
+        }
+
+\usepackage{ifthen}
+
+\def\sheetNumber{1}
+\def\sheetName{Assignment}
+\def\exerciseName{Exercise}
+\def\lecture{Structural Bioinformatics}
+\def\semester{Winter Semester 2024/25}
+
+% FILL THIS IN
+% student information (name, matriculation number, email)
+\def\nameOne{Name Surname}
+\def\matriculationOne{1234567}
+\def\emailOne{youremail@stud.uni-saarland.de}
+% TODO
+
+\newcommand{\horizontalLine}[2][1.5pt]{{\color{#2}\noindent\rule{\textwidth}{#1}}}
+
+\newcommand{\titlePage}{{   
+    \thispagestyle{empty}  
+    \setlength{\parskip}{0.5em}
+    \setstretch{1.0} 
+    {\color{customGrey}\centering\large SUBMISSION\par}
+    {\color{Brown}\centering\huge\textbf{\sheetName~\sheetNumber}\par}
+    \horizontalLine{Brown}\vspace{2pt}\newline
+    \begin{tabularx}{\linewidth}{l C r}
+       \lecture & \semester & \today\\
+    \end{tabularx}
+    \horizontalLine[1pt]{customGrey}
+    \begin{tabularx}{\linewidth}{>{\hsize=\hsize}X >{\hsize=\hsize}X}
+        \textbf{\nameOne} &  \textbf{\nameTwo} \\
+        \matriculationOne & \matriculationTwo \\
+        \emailOne & \emailTwo\\
+    \end{tabularx} 
+    \newline\horizontalLine{Brown}\par
+    \hfill{\color{Brown} \large\textbf{ / 100 Points}}
+}}
+
+\newcommand{\sheetHeader}{
+    {
+    \setstretch{1.0}
+    \fancyhead[R]{
+        \renewcommand{\arraystretch}{1.2} 
+        \renewcommand{\tabcolsep}{0.4em}
+        \footnotesize
+        \begin{tabular}{r}\lecture~-- A\sheetNumber \\ \semester \end{tabular}
+        }
+    \fancyhead[L]{
+        \renewcommand{\arraystretch}{1.2}
+        \renewcommand{\tabcolsep}{0.4em}
+        \footnotesize
+        \begin{tabular}{rl}
+            \textbf{\nameOne} & (\matriculationOne)\\
+            \textbf{\nameTwo} & (\matriculationTwo)
+        \end{tabular}}
+    }
+}
+\newcommand{\pageSetup}{
+    \titlePage
+    
+    \newpage
+    \sheetHeader
+}
+
+\newcounter{exerciseNumber}
+\newcommand{\exercise}{%
+    \stepcounter{exerciseNumber}%
+    \setcounter{section}{\theexerciseNumber}
+    {
+    \setstretch{1.0}
+    \color{Black}
+    \section*{{\color{Brown}\exerciseName~\arabic{exerciseNumber}}}%
+    }
+}
+
+\begin{document}
+\pageSetup
+
+% Exercise 1
+\exercise
+
+% Write your answers here
+
+% Source Code
+\newpage
+\section*{{\color{Brown}Source Code}}
+
+\lstinputlisting[label=listing:assignment0\_template,
+                 caption={Implementation of assignment1\_template.py for Practical Exercise.}]
+                 {assignment0_template.py}
+\end{document}
