@@ -1,5 +1,6 @@
-image: python:3.11
-before_script:
-  - pip install pytest
-script:
-  - pytest -q
+test:
+  image: python:3.11
+  before_script:
+    - pip install pytest
+  script:
+    - pytest -q
