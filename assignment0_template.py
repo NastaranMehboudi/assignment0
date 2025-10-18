@@ -67,15 +67,35 @@ def kmer_counter(fasta_file, kmer_size=2):
 
     return sorted_kmer_counts
 
+from collections import Counter
 
-def print_function(fasta_files, output_file):
+def kmer_counter(fasta_file, kmer_size=2):
+    counts = Counter()
+    seq_buf = []
 
-    with open(output_file, "w") as ofile:
-        for fasta_file in fasta_files:
-            ofile.write(fasta_file.strip().split("/")[-1] + "\n")
-            ofile.write("Number of proteins: " + str(protein_counter(fasta_file)) + "\n")
-            ofile.write("Kmer counts: " + str(kmer_counter(fasta_file)) + "\n\n")
+    with open(fasta_file, "r") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            if line.startswith(">"):
+                # End of a sequence; count k-mers
+                if seq_buf:
+                    s = "".join(seq_buf)
+                    for i in range(len(s) - kmer_size + 1):
+                        counts[s[i:i+kmer_size]] += 1
+                    seq_buf = []
+            else:
+                seq_buf.append(line)
 
+        # Handle the last sequence (if the file does not end with '>')
+        if seq_buf:
+            s = "".join(seq_buf)
+            for i in range(len(s) - kmer_size + 1):
+                counts[s[i:i+kmer_size]] += 1
+
+    # Return a regular dict sorted by counts in descending order (not OrderedDict)
+    return {k: v for k, v in sorted(counts.items(), key=lambda x: x[1], reverse=True)}
 
 def main(fasta_file1, fasta_file2, fasta_file3, output_file):
 
