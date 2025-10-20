@@ -1,5 +1,5 @@
 import sys
-from collections import OrderedDict
+import math
 
 """
 Assignment 0 Template for Structural Bioinformatics Assignments
@@ -45,7 +45,7 @@ def kmer_counter(fasta_file, kmer_size=2):
     dict
         Dictionary of k-mer counts sorted in descending order by count.
     """
-    counts = OrderedDict()
+    counts = {}
 
     def add_sequence(seq):
         if not seq:
@@ -75,7 +75,7 @@ def kmer_counter(fasta_file, kmer_size=2):
 
     # sort by count descending (stable sort keeps first-seen order for ties)
     sorted_keys = sorted(counts.keys(), key=lambda k: counts[k], reverse=True)
-    return OrderedDict((k, counts[k]) for k in sorted_keys)
+    return {k: counts[k] for k in sorted_keys}
 
 
 def print_function(fasta_files, output_file):
